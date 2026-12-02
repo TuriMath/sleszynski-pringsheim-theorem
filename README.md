@@ -1,27 +1,22 @@
-# <Theorem name>
+# Śleszyński–Pringsheim theorem
 
-**Statement.** <One sentence: what the theorem says, in plain words.>
+If `(aₙ)` and `(bₙ)` are real sequences with `|bₙ| ≥ |aₙ| + 1` for all `n ≥ 1`, then the continued fraction `a₁/(b₁ + a₂/(b₂ + a₃/(b₃ + ⋯)))` converges absolutely to a number `x` with `|x| ≤ 1`. That is, with convergents `Aₙ/Bₙ` (`Aₙ = bₙAₙ₋₁ + aₙAₙ₋₂`, `Bₙ = bₙBₙ₋₁ + aₙBₙ₋₂`, `A₀ = 0`, `A₁ = a₁`, `B₀ = 1`, `B₁ = b₁`), every `Bₙ ≠ 0` and the series `∑ (Aₙ/Bₙ − Aₙ₋₁/Bₙ₋₁)` converges absolutely to some `x` with `|x| ≤ 1`.
 
-**Source.** <Where it comes from, e.g. Wiedijk, *Formalizing 100 Theorems*, item N.>
+**Source:** Lorentzen and Waadeland, *Continued Fractions: Convergence Theory* (2008), p. 129; Wikipedia, "Śleszyński–Pringsheim theorem".
+**Status:** verified, Tier 3.
 
-This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
+## What is checked
 
-## What is here
+`Theorems/SleszynskiPringsheim/Proof.lean` proves `main : A.Statement`, with the gate green and no `sorry` or extra axioms.
+`A.lean` and `B.lean` are two independent Lean statements of the theorem, written without seeing each other. `Equiv.lean` proves they are equivalent. To judge whether the theorem is the right one, read `A.lean`.
 
-| File | What it is |
-|---|---|
-| [`Theorems/<Slug>/A.lean`](Theorems/<Slug>/A.lean) | The statement, formalized independently by one agent |
-| [`Theorems/<Slug>/B.lean`](Theorems/<Slug>/B.lean) | The statement, formalized independently by a second agent, blind to the first |
-| [`Theorems/<Slug>/Equiv.lean`](Theorems/<Slug>/Equiv.lean) | Proof that A and B say the same thing |
-| [`Theorems/<Slug>/Proof.lean`](Theorems/<Slug>/Proof.lean) | The proof of the theorem |
-| [`data/tasks/<Slug>.json`](data/tasks/<Slug>.json) | Metadata: attempts, Mathlib lemmas used, notes |
-| [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
+## Proof
 
-## How it was proved
+Elementary, with no Mathlib continued-fraction convergence results. By induction `eₙ = |Bₙ₊₁| − |Bₙ| ≥ |a₁⋯aₙ₊₁|`, and the determinant satisfies `|Aₙ₊₁Bₙ − AₙBₙ₊₁| = |a₁⋯aₙ₊₁|`. Hence `|Aₙ₊₁/Bₙ₊₁ − Aₙ/Bₙ| ≤ 1/|Bₙ| − 1/|Bₙ₊₁|`, which telescopes to a sum at most `1`.
 
-<Two or three sentences on the proof strategy, and which Mathlib lemmas it uses. If parked instead: say why, here.>
+Main Mathlib lemmas: `summable_of_sum_range_le`, `Real.tsum_le_of_sum_range_le`, `norm_tsum_le_tsum_norm`, `Summable.of_abs`, `Finset.sum_range_sub'`, `abs_sub_abs_le_abs_sub`.
 
-## Checking it yourself
+## Check it yourself
 
 ```
 lake exe cache get
@@ -29,4 +24,4 @@ lake build
 python3 scripts/gate.py
 ```
 
-The gate rejects any `sorry`, any axiom beyond Lean's three standard ones, any proof that does not prove exactly statement A, and any change to a locked file. CI runs it on every push. Toolchain and Mathlib are pinned in `lean-toolchain` and `lake-manifest.json`.
+Part of [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
