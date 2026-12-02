@@ -2,3 +2,4 @@
 import Theorems.SleszynskiPringsheim.A
 import Theorems.SleszynskiPringsheim.B
 import Theorems.SleszynskiPringsheim.Equiv
+import Theorems.SleszynskiPringsheim.Proof
