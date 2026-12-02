@@ -1,0 +1,14 @@
+{
+  "slug": "SleszynskiPringsheim",
+  "issue": "TuriMath/sleszynski-pringsheim-theorem#1",
+  "tier": 3,
+  "source": "Lorentzen & Waadeland, Continued Fractions: Convergence Theory (2008), p. 129; Wikipedia 'Śleszyński–Pringsheim theorem'",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {"formalize_rounds": 1, "equiv": 1, "prove": 1},
+  "mathlib_lemmas": ["summable_of_sum_range_le", "Real.tsum_le_of_sum_range_le", "norm_tsum_le_tsum_norm", "Summable.of_abs", "Finset.sum_range_sub'", "abs_sub_abs_le_abs_sub"],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "Elementary proof: e_n = |B_{n+1}|-|B_n| >= |a_1...a_{n+1}| by induction, determinant |A_{n+1}B_n - A_nB_{n+1}| = |a_1...a_{n+1}|, so |diff_n| <= 1/|B_n| - 1/|B_{n+1}| telescopes to <= 1. No Mathlib continued-fraction convergence results used."
+}
