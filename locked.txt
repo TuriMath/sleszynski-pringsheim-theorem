@@ -1,1 +1,4 @@
 # sha256  path. Statements locked after their A<->B PR merged. Lines are only ever added (scripts/gate.py, check 6).
+e36e9c0d9bf46fabf0ae16298beb51a53f76556836995566691a735ee31e4658  Theorems/SleszynskiPringsheim/A.lean
+88d78b22bf6d814ef33923d2f83a46e146726c1a52498491dda9e1c78030bcbb  Theorems/SleszynskiPringsheim/B.lean
+b3d102261dac42299db1e1ee9cd5e0e198ac67fb8be6a481c3fe0f5b0a5141f4  Theorems/SleszynskiPringsheim/Equiv.lean
